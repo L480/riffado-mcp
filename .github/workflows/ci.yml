@@ -126,7 +126,7 @@ jobs:
             sleep 1
           done
           curl -fsS http://localhost:3000/health
-          test "$(docker exec riffado-mcp-ci id -u)" = "7333"
+          test "$(docker exec riffado-mcp-ci node -p 'process.getuid()')" = "7333"
           status=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:3000/mcp \
             -H 'Content-Type: application/json' -d '{}')
           test "$status" = "401"

@@ -43,6 +43,11 @@ RUN addgroup -S -g ${APP_UID} riffado-mcp \
   && mkdir -p /app/data \
   && chown -R riffado-mcp:riffado-mcp /app/data
 
+# Nothing needs a shell or apk at runtime; keep this the last RUN.
+# hadolint ignore=DL3018
+RUN apk add --no-cache alpine-baselayout-data ca-certificates-bundle \
+  && apk del --no-cache alpine-baselayout apk-tools busybox busybox-binsh musl-utils
+
 ENV TRANSPORT=http
 ENV HTTP_HOST=0.0.0.0
 ENV HTTP_OAUTH_STATE_FILE=/app/data/oauth-state.json
