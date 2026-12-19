@@ -24,7 +24,8 @@ ARG VERSION=0.0.0
 # trees (not this app's — `npm audit --omit=dev` is clean) are what a Trivy
 # scan of the published image actually flags. Must run after `npm ci` above,
 # which still needs npm; removing it earlier breaks the build.
-RUN npm pkg set version="${VERSION}" \
+RUN apk upgrade --no-cache \
+  && npm pkg set version="${VERSION}" \
   && rm -rf \
   /usr/local/lib/node_modules/npm \
   /usr/local/bin/npm \
