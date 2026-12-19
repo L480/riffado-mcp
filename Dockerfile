@@ -44,6 +44,7 @@ RUN addgroup -S -g ${APP_UID} riffado-mcp \
   && chown -R riffado-mcp:riffado-mcp /app/data
 
 # Nothing needs a shell or apk at runtime; keep this the last RUN.
+# hadolint ignore=DL3018
 RUN apk add --no-cache alpine-baselayout-data ca-certificates-bundle \
   && apk del --no-cache alpine-baselayout apk-tools busybox busybox-binsh musl-utils
 
